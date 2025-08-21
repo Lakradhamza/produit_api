@@ -28,4 +28,24 @@ public class ProduitController  {
     public Produit creatProduit(@RequestBody Produit produit){
         return  produitService.createProduit(produit);
     }
+
+    @GetMapping("{id}")
+    public Produit getProduitById(@PathVariable long id ){
+        return produitService.getProduitById(id);
+    }
+
+
+   @DeleteMapping("{id}")
+    public String deleteProduitById(@PathVariable("id") long idProduit){
+        return produitService.deleteProduitById(idProduit);
+
+   }
+
+   @PutMapping("{id}")
+    public Produit editProduit(@PathVariable long id , @RequestBody Produit produit){
+       return produitService.editProduit(id,produit);
+   }
+
+
+
 }
